@@ -18,6 +18,19 @@ export interface MomentArticle {
 
 export const MOMENT_ARTICLES: MomentArticle[] = [
   {
+    slug: '350000-kilometres-of-love',
+    title: '350,000 Kilometres of Love',
+    image: '/images/350000-kilometres-of-love.jpg',
+    paragraphs: [
+      'Some men trade in a vehicle. Hyder said goodbye to a relationship. After more than 350,000 kilometres together, Mohamed Hyder has finally traded in his old GMC Sierra \u2014 and driven home in a brand-new Sierra Ultimate. Black. Neat. Gleaming. The kind of truck that makes other trucks slow down just to look.',
+      'To understand this moment, you must understand the old Sierra. Hyder did not use that truck. He romanced it. He cared for it like a first love \u2014 washed it, pampered it, spoke to it kindly at petrol stations. 350,000 kilometres is not mileage. That is a marriage certificate.',
+      'Hyder has always been a lover of American cars. Also, if we are being honest, a naughty lover in general. Back in high school he watched all parts of Naughty America \u2014 every single part, with the dedication other students gave to mathematics. But that is a different story. We will talk about it later. For sure.',
+      'And before the Sierra, there was the legend: his Dodge Charger. That car has been driven more kilometres than any Dodge used by highway cops across all the counties \u2014 and those cops drive for a living. The company is reportedly so impressed that they are in discussions with the current owner to take the car away and keep it in their museum, for public appearance. Imagine it: families will one day pay to stand beside Hyder\u2019s old Charger and read a plaque. The plaque will not mention the naughty parts.',
+      'But the museum is not getting everything. Hyder has transferred the very same number plate from the Charger onto the new Sierra. The car may one day sit behind glass \u2014 the plate stays on the road, exactly where it belongs. Now the Ultimate has arrived, and we all know what happens next: Hyder will romance this truck exactly like he romanced the Dodge, and the Sierra before it. Some men collect cars. Hyder collects love affairs with V8 engines.',
+      'So here is to you, Hyder \u2014 wishing you all the naughty best with your new upgrade. May the roads be long, the tank be full, and the romance be exactly the way you like it: like you always do, and like you always like to be done. \uD83D\uDE97\uD83D\uDE02',
+    ],
+  },
+  {
     slug: 'life-is-all-about-sex',
     title: 'Life Is All About Sex',
     image: '/images/life-is-all-about-sex.jpg',
