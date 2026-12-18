@@ -30,7 +30,7 @@
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "theme_color": "#16a34a",
+  "theme_color": "#dcd7e6",
   "background_color": "#ffffff",
   "categories": ["social", "lifestyle", "utilities"],
   "lang": "en",
