@@ -75,11 +75,10 @@ export function PrivacyPolicy() {
           reviews and other material you add for approved members.
         </li>
         <li>
-          <strong>Royal Bank form details:</strong> Royal Bank is an inside joke
-          and parody for members; Ashramam does not offer loans or other
-          financial services. If you submit its form, the details you enter —
-          such as name, amount, purpose, repayment period and any existing
-          lender you name — are stored and sent to the admin.
+          <strong>Royal Bank:</strong> Royal Bank is an inside joke and parody
+          for members; Ashramam does not offer loans or other financial
+          services, and the Royal Bank page collects no application or
+          financial details.
         </li>
       </ul>
 

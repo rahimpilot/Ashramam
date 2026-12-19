@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import LoanApplicationForm from './LoanApplicationForm';
 import BottomNavigation from './BottomNavigation';
 
 const RoyalBank: React.FC = () => {
   const navigate = useNavigate();
-  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [isParodyOpen, setIsParodyOpen] = useState(false);
 
   return (
     <div style={{
@@ -116,6 +115,21 @@ const RoyalBank: React.FC = () => {
             letterSpacing: '0.5px'
           }}>
             Your Gateway to Financial Freedom
+          </p>
+          <p style={{
+            fontSize: '0.95rem',
+            color: '#ffffff',
+            background: 'rgba(255, 255, 255, 0.14)',
+            border: '1px solid rgba(255, 255, 255, 0.45)',
+            borderRadius: '8px',
+            padding: '0.75rem 1rem',
+            margin: '1.25rem auto 0',
+            maxWidth: '640px',
+            lineHeight: 1.5
+          }}>
+            Just for laughs: Royal Bank of Chaandiyar is a parody inside our
+            friends' circle. It is not a real bank, offers no loans or financial
+            services, and collects no application details.
           </p>
         </div>
       </div>
@@ -360,7 +374,7 @@ const RoyalBank: React.FC = () => {
             വായ്പ എടുക്കുവിൻ .... ഉല്ലസിക്കുവിൻ...
           </p>
           <button 
-            onClick={() => setIsFormOpen(true)}
+            onClick={() => setIsParodyOpen(true)}
             style={{
             background: '#fbbf24',
             color: '#78350f',
@@ -461,8 +475,49 @@ const RoyalBank: React.FC = () => {
         </div>
       </div>
 
-      {/* Loan Application Form Modal */}
-      <LoanApplicationForm isOpen={isFormOpen} onClose={() => setIsFormOpen(false)} />
+      {/* Parody notice — no form, nothing collected */}
+      {isParodyOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Royal Bank parody notice"
+          style={{
+            position: 'fixed', inset: 0, backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            zIndex: 2000, padding: '1rem'
+          }}
+          onClick={() => setIsParodyOpen(false)}
+        >
+          <div
+            style={{
+              backgroundColor: '#ffffff', borderRadius: '12px', padding: '2rem',
+              maxWidth: '480px', width: '100%', textAlign: 'center',
+              boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)'
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>🏦😄</div>
+            <h2 style={{ fontWeight: 400, color: '#332e26', margin: '0 0 1rem' }}>
+              No real loans here
+            </h2>
+            <p style={{ color: '#3a332a', lineHeight: 1.6, margin: '0 0 1.5rem' }}>
+              Royal Bank of Chaandiyar is an inside joke for our circle — not a
+              real bank. There is no application to submit and nothing you type
+              here is collected, because there is nowhere to type it.
+            </p>
+            <button
+              onClick={() => setIsParodyOpen(false)}
+              style={{
+                background: '#fbbf24', color: '#78350f', border: 'none',
+                padding: '0.9rem 2rem', borderRadius: '8px',
+                fontSize: '1rem', fontWeight: 700, cursor: 'pointer'
+              }}
+            >
+              Back to the joke
+            </button>
+          </div>
+        </div>
+      )}
       {/* Spacer so content isn't hidden behind the bottom nav */}
       <div className="iv-dock-spacer" />
       <BottomNavigation />
