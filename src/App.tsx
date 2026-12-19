@@ -37,6 +37,7 @@ import Kodaikanal from './Kodaikanal';
 import September7th2025Meeting from './September7th2025Meeting';
 import October5th2025Meeting from './October5th2025Meeting';
 import November2nd2025Meeting from './November2nd2025Meeting';
+import { PrivacyPolicy, DeleteAccount } from './LegalPages';
 
 /** Sends logged-out visitors to the login page. Everything except the
  *  login screen and the public Beloved Articles links sits behind this. */
@@ -77,7 +78,7 @@ function isSplashEntryPath(pathname: string) {
 function useSidebarVisible() {
   const location = useLocation();
   const p = location.pathname;
-  return !(p === '/' || p.startsWith('/articles') || p.startsWith('/cinema-reviews') || p.startsWith('/beloved-articles') || p.startsWith('/styledbymafi') || p.startsWith('/our-cinemas'));
+  return !(p === '/' || p.startsWith('/articles') || p.startsWith('/cinema-reviews') || p.startsWith('/beloved-articles') || p.startsWith('/styledbymafi') || p.startsWith('/our-cinemas') || p === '/privacy' || p === '/delete-account');
 }
 /** Replays the soft page-entrance animation on every navigation. */
 function AnimatedRoutes() {
@@ -117,6 +118,9 @@ function AnimatedRoutes() {
         <Route path="/cinema-reviews/new" element={<CinemaReviews writeMode />} />
         <Route path="/cinema-reviews/:reviewId" element={<CinemaReviews />} />
         {/* Legacy /beloved-articles URLs redirect so old shared links keep working */}
+        {/* Public: Google Play privacy policy and account-deletion pages */}
+        <Route path="/privacy" element={<PrivacyPolicy />} />
+        <Route path="/delete-account" element={<DeleteAccount />} />
         <Route path="/beloved-articles" element={<Navigate to="/articles" replace />} />
         <Route path="/beloved-articles/:articleId" element={<LegacyArticleRedirect />} />
         {/* Everything else requires login */}
