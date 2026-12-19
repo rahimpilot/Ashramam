@@ -17,8 +17,10 @@ service cloud.firestore {
       // Listing is restricted: admin sees everything, members only see approved members
       // (client queries must include where('approved', '==', true))
       allow list: if isAdmin() || (request.auth != null && resource.data.approved == true);
-      // Only the admin can approve / modify / remove signup requests
-      allow update, delete: if isAdmin();
+      // Only the admin can approve / modify signup requests. A member may
+      // delete their own document (in-app account deletion).
+      allow update: if isAdmin();
+      allow delete: if isAdmin() || (request.auth != null && request.auth.uid == userId);
     }
 
     match /profiles/{userId} {
@@ -60,11 +62,26 @@ service cloud.firestore {
         request.auth.token.email == resource.data.authorEmail;
     }
 
-    // Royal Bank loan applications — members can submit; only the admin can
-    // read or manage them (reviewed from the Firebase console / email).
+    // Royal Bank is a parody page and collects nothing. No new documents may
+    // be created; the admin retains read/delete so any legacy documents can
+    // be purged from the console.
     match /loanApplications/{applicationId} {
-      allow create: if request.auth != null;
+      allow create: if false;
       allow read, update, delete: if isAdmin();
+    }
+
+    // Member reports of posts/comments (incl. child safety concerns).
+    // A signed-in member can file a report as themselves; only the admin
+    // can read, resolve, or delete reports.
+    match /reports/{reportId} {
+      allow create: if request.auth != null &&
+        request.resource.data.reporterUid == request.auth.uid;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // A member's own block list (blocked author emails). Own doc only.
+    match /blocks/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
     }
 
     // Ashramam Exclusive engagement — members read; users manage own comments

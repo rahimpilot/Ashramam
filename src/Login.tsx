@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { TERMS_VERSION } from './LegalPages';
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail } from 'firebase/auth';
 import { doc, setDoc, getDoc } from 'firebase/firestore';
 import { auth, db } from './firebase';
@@ -11,6 +12,7 @@ const Login: React.FC = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [resetSent, setResetSent] = useState(false);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   // After login, return to the page the user originally wanted
@@ -40,6 +42,12 @@ const Login: React.FC = () => {
     setError('');
     setLoading(true);
 
+    if (isSignUp && !acceptedTerms) {
+      setError('Please accept the Terms of Use and Privacy Policy to create an account.');
+      setLoading(false);
+      return;
+    }
+
     try {
       if (isSignUp) {
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
@@ -49,7 +57,9 @@ const Login: React.FC = () => {
           email: user.email,
           approved: false,
           joinedAt: new Date(),
-          uid: user.uid
+          uid: user.uid,
+          termsAcceptedAt: new Date(),
+          termsVersion: TERMS_VERSION
         });
 
         setError('Account created successfully! Please wait for admin approval before signing in.');
@@ -202,6 +212,26 @@ const Login: React.FC = () => {
               />
             </div>
 
+            {isSignUp && (
+              <label style={{
+                display: 'flex', alignItems: 'flex-start', gap: '0.6rem',
+                fontSize: '0.875rem', color: '#332e26', cursor: 'pointer', lineHeight: 1.5
+              }}>
+                <input
+                  type="checkbox"
+                  checked={acceptedTerms}
+                  onChange={(e) => setAcceptedTerms(e.target.checked)}
+                  style={{ marginTop: '0.2rem', width: 18, height: 18, flexShrink: 0 }}
+                />
+                <span>
+                  I am 18 or over and I accept the{' '}
+                  <Link to="/terms" target="_blank" rel="noreferrer">Terms of Use</Link>
+                  {' '}and{' '}
+                  <Link to="/privacy" target="_blank" rel="noreferrer">Privacy Policy</Link>.
+                </span>
+              </label>
+            )}
+
             {error && (
               <div style={{
                 background: '#fef2f2',
@@ -218,7 +248,7 @@ const Login: React.FC = () => {
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={loading || (isSignUp && !acceptedTerms)}
               style={{
                 width: '100%',
                 background: 'linear-gradient(to right, #5b9bd5, #4a86c8)',
@@ -229,8 +259,8 @@ const Login: React.FC = () => {
                 boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
                 transition: 'all 0.2s',
                 border: 'none',
-                cursor: loading ? 'not-allowed' : 'pointer',
-                opacity: loading ? 0.5 : 1
+                cursor: loading || (isSignUp && !acceptedTerms) ? 'not-allowed' : 'pointer',
+                opacity: loading || (isSignUp && !acceptedTerms) ? 0.5 : 1
               }}
             >
               {loading ? 'Please wait...' : (isSignUp ? 'Create Account' : 'Sign In')}

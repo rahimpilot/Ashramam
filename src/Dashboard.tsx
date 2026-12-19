@@ -9,6 +9,7 @@ import { SkeletonPost } from './Skeleton';
 import { tapMedium } from './haptics';
 
 import { getProfilePhoto } from './profilePhotos';
+import ReportBlock, { fetchBlockedEmails } from './ReportBlock';
 
 // Admin-controlled profile picture mapping (single source of truth in profilePhotos.ts)
 const getProfilePicture = (email: string, name: string) => {
@@ -138,6 +139,8 @@ const Dashboard: React.FC = () => {
   const [userProfile, setUserProfile] = useState<UserProfile>({});
   const [loading, setLoading] = useState(true);
   const [scrapPosts, setScrapPosts] = useState<ScrapPost[]>([]);
+  // Authors this member has blocked — their posts/comments are hidden.
+  const [blockedEmails, setBlockedEmails] = useState<string[]>([]);
   // Posts with a like write in flight — taps are ignored until it lands,
   // so a quick double-tap can't read stale likes and undo itself.
   const likingRef = useRef<Set<string>>(new Set());
@@ -966,6 +969,14 @@ const Dashboard: React.FC = () => {
     }
   };
 
+  // Load this member's blocked authors so their content stays hidden.
+  useEffect(() => {
+    if (!user) return;
+    fetchBlockedEmails(user.uid)
+      .then(setBlockedEmails)
+      .catch((error) => console.error('Error fetching blocked members:', error));
+  }, [user]);
+
   useEffect(() => {
     if (authLoading) return;
     if (!user) {
@@ -1606,7 +1617,9 @@ const Dashboard: React.FC = () => {
               />
             </div>
           )}
-          {scrapPosts.map((post, index) => (
+          {scrapPosts
+            .filter((post) => !blockedEmails.includes(post.authorEmail))
+            .map((post, index) => (
             <div
               key={post.id}
               className="iv-stagger sb-reveal"
@@ -1873,6 +1886,18 @@ const Dashboard: React.FC = () => {
                     )}
                   </div>
                   
+                  {/* Report / block another member's post */}
+                  {user && user.email && post.authorEmail && user.email !== post.authorEmail && (
+                    <ReportBlock
+                      reporterUid={user.uid}
+                      reporterEmail={user.email}
+                      targetType="scrapbook-post"
+                      targetId={post.id}
+                      targetAuthorEmail={post.authorEmail}
+                      onBlocked={(email) => setBlockedEmails((prev) => [...prev, email])}
+                    />
+                  )}
+
                   {/* Likes Section */}
                   {showLikes[post.id] && post.likes && post.likes.length > 0 && (
                     <div style={{ marginTop: '8px', padding: '12px', backgroundColor: '#e9f1f8', borderRadius: '12px', border: '1px solid #c9d9e8' }}>
@@ -1916,7 +1941,9 @@ const Dashboard: React.FC = () => {
                   {showComments[post.id] && (
                     <div style={{ marginTop: '16px', paddingTop: '16px', borderTop: '1px solid #c9d9e8' }}>
                       {/* Existing Comments */}
-                      {post.replies && post.replies.map((reply) => (
+                      {post.replies && post.replies
+                        .filter((reply) => !blockedEmails.includes(reply.authorEmail))
+                        .map((reply) => (
                         <div key={reply.id} style={{ marginBottom: '12px', fontSize: '14px', display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
                           {/* Reply Avatar */}
                           <div style={{
@@ -2018,6 +2045,17 @@ const Dashboard: React.FC = () => {
                               >
                                 {confirmDeleteCommentId === `${post.id}:${reply.id}` ? 'Tap again to delete' : 'Delete'}
                               </button>
+                            )}
+                            {user && user.email && reply.authorEmail && user.email !== reply.authorEmail && (
+                              <ReportBlock
+                                compact
+                                reporterUid={user.uid}
+                                reporterEmail={user.email}
+                                targetType="scrapbook-comment"
+                                targetId={`${post.id}:${reply.id}`}
+                                targetAuthorEmail={reply.authorEmail}
+                                onBlocked={(email) => setBlockedEmails((prev) => [...prev, email])}
+                              />
                             )}
                           </div>
                         </div>
