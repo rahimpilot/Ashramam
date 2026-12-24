@@ -39,8 +39,8 @@ const Stories: React.FC = () => {
   const [showAddForm, setShowAddForm] = useState(false);
   const [newStory, setNewStory] = useState({ title: '', content: '', topic: 'hydergoa' });
   const [submitting, setSubmitting] = useState(false);
-  const [selectedTopic, setSelectedTopic] = useState<string>('all');
-  const [currentView, setCurrentView] = useState<'topics' | 'stories'>('topics');
+  const [selectedTopic, setSelectedTopic] = useState<string>('some-moments');
+  const [currentView, setCurrentView] = useState<'topics' | 'stories'>('stories');
   const [expandedStory, setExpandedStory] = useState<string | null>(null);
   const [editingStory, setEditingStory] = useState<string | null>(null);
   const [editStoryData, setEditStoryData] = useState({ title: '', content: '' });
@@ -528,10 +528,11 @@ const Stories: React.FC = () => {
         <PageHeader title="Our Stories" backTo={user ? '/dashboard' : '/'} backLabel="Back" hideBackInApp />
       ) : (
         <PageHeader
-          title={currentTopic?.name || 'Stories'}
+          title={selectedTopic === 'some-moments' ? 'Our Stories' : (currentTopic?.name || 'Stories')}
           backTo="/stories"
-          backLabel="Back to topics"
-          onBack={goBackToTopics}
+          backLabel="Back"
+          hideBackInApp={selectedTopic === 'some-moments'}
+          onBack={selectedTopic === 'some-moments' ? undefined : () => { setSelectedTopic('some-moments'); setCurrentView('stories'); }}
         />
       )}
 
@@ -836,6 +837,15 @@ const Stories: React.FC = () => {
                 user={user}
               />
             ))}
+
+            {/* Hyder in Goa — sits directly with the stories; picture to come */}
+            <div
+              onClick={() => { setSelectedTopic('hydergoa'); setCurrentView('stories'); window.scrollTo(0, 0); }}
+              style={{ background: '#ffffff', border: '1px solid #d9d9d9', borderRadius: '12px', padding: '28px 16px', marginBottom: '16px', boxShadow: '0 1px 3px rgba(0,0,0,0.08)', cursor: 'pointer', textAlign: 'center' }}
+            >
+              <h3 style={{ fontFamily: "'Marcellus', Georgia, serif", fontSize: '20px', fontWeight: 400, color: '#2f7fc4', margin: 0 }}>Hyder in Goa</h3>
+              <p style={{ color: '#6b7f92', fontSize: '13px', margin: '6px 0 0' }}>Tales of Hyder's Goan escapades</p>
+            </div>
           </>
         ) : (
           <>
