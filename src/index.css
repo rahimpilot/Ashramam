@@ -576,37 +576,37 @@ a {
 /* ---------- Phase 1 app shell (2026-12-23, mobile/tablet only) ----------
    Native-app feel for the Play Store TWA + mobile web. Desktop untouched. */
 @media (max-width: 1023px) {
-  html { overscroll-behavior-y: none; }
-  body {
+  html.app-mode { overscroll-behavior-y: contain; }
+  html.app-mode body {
     -webkit-tap-highlight-color: transparent;
-    overscroll-behavior-y: none;
+    overscroll-behavior-y: contain;
     touch-action: manipulation;
   }
-  button, a, .iv-bottom-nav, .iv-page-header, .iv-dash-header {
+  html.app-mode button, html.app-mode a, html.app-mode .iv-bottom-nav, html.app-mode .iv-page-header, html.app-mode .iv-dash-header {
     -webkit-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;
   }
-  input, textarea, [contenteditable] {
+  html.app-mode input, html.app-mode textarea, html.app-mode [contenteditable] {
     -webkit-user-select: text;
     user-select: text;
   }
   /* Content clears the phone notch / status bar in app mode */
-  .iv-shell-main { padding-top: env(safe-area-inset-top); }
+  html.app-mode .iv-shell-main { padding-top: env(safe-area-inset-top); }
   /* Smoother, app-like page transition */
-  .iv-page-enter { animation: ivAppEnter 0.28s cubic-bezier(0.22, 0.9, 0.3, 1); }
+  html.app-mode .iv-page-enter { animation: ivAppEnter 0.28s cubic-bezier(0.22, 0.9, 0.3, 1); }
   @keyframes ivAppEnter {
     from { opacity: 0; transform: translateY(10px) scale(0.995); }
     to { opacity: 1; transform: none; }
   }
   /* Bottom dock: refined glass, active pill */
-  .iv-bottom-nav {
+  html.app-mode .iv-bottom-nav {
     background: rgba(255, 255, 255, 0.88) !important;
     border: 1px solid rgba(163, 152, 199, 0.45) !important;
     box-shadow: 0 14px 36px rgba(35, 42, 104, 0.22) !important;
   }
-  .iv-bottom-nav button:active { transform: scale(0.94); }
-  .iv-bottom-nav button { transition: transform 0.12s ease, background 0.2s ease; }
+  html.app-mode .iv-bottom-nav button:active { transform: scale(0.94); }
+  html.app-mode .iv-bottom-nav button { transition: transform 0.12s ease, background 0.2s ease; }
 }
 /* Skeleton shimmer for auth/loading states */
 .iv-skeleton {
@@ -616,3 +616,10 @@ a {
   animation: ivShimmer 1.3s infinite;
 }
 @keyframes ivShimmer { from { background-position: 120% 0; } to { background-position: -80% 0; } }
+
+/* App-mode scroll repair (2026-12-23): overflow-x:hidden on html/body
+   breaks smooth scrolling + sticky in the TWA; clip keeps layout safe
+   without creating a scroll container. Website keeps original rules. */
+html.app-mode, html.app-mode body { overflow-x: clip; }
+html.app-mode body { -webkit-overflow-scrolling: touch; }
+html.app-mode img { max-width: 100%; }

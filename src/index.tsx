@@ -6,6 +6,15 @@ import reportWebVitals from './reportWebVitals';
 // Initialize PWA service
 import './pwaService';
 
+// Two-level build: Play Store app (TWA / installed PWA) vs website.
+// App-only styling hangs off html.app-mode; the website (incl. iOS
+// Safari users) never gets the class, so it stays untouched.
+const isAppMode =
+  window.matchMedia('(display-mode: standalone)').matches ||
+  document.referrer.startsWith('android-app://') ||
+  (window.navigator as any).standalone === true;
+if (isAppMode) document.documentElement.classList.add('app-mode');
+
 // Hide loading screen when React is ready
 const hideLoadingScreen = () => {
   // A page (e.g. Residents) may keep the boot screen up until its own
