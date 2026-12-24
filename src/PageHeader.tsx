@@ -7,11 +7,15 @@ interface PageHeaderProps {
   backLabel?: string;
   /** When provided, the back button calls this instead of navigating (e.g. for in-page back steps). */
   onBack?: () => void;
+  /** Root tab screens: no back button inside the installed app. */
+  hideBackInApp?: boolean;
 }
 
 /** Shared sticky page header used across the Hangout section. — Ivory Atelier edition */
-const PageHeader: React.FC<PageHeaderProps> = ({ title, backTo, backLabel, onBack }) => {
+const PageHeader: React.FC<PageHeaderProps> = ({ title, backTo, backLabel, onBack, hideBackInApp }) => {
   const navigate = useNavigate();
+  const inApp = typeof document !== 'undefined' && document.documentElement.classList.contains('app-mode');
+  const showBack = !(hideBackInApp && inApp);
 
   return (
     <div
@@ -36,6 +40,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({ title, backTo, backLabel, onBac
           height: '100%'
         }}
       >
+        {showBack ? (
         <button
           onClick={() => (onBack ? onBack() : navigate(backTo))}
           style={{
@@ -62,6 +67,9 @@ const PageHeader: React.FC<PageHeaderProps> = ({ title, backTo, backLabel, onBac
             <polyline points="15 18 9 12 15 6" />
           </svg>
         </button>
+        ) : (
+          <div style={{ width: '42px', height: '42px' }} aria-hidden="true" />
+        )}
         <h1 style={{
           fontFamily: "'Marcellus', Georgia, serif",
           fontSize: '23px',

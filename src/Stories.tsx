@@ -525,7 +525,7 @@ const Stories: React.FC = () => {
       `}</style>
 
       {currentView === 'topics' ? (
-        <PageHeader title="Our Stories" backTo={user ? '/dashboard' : '/'} backLabel="Back" />
+        <PageHeader title="Our Stories" backTo={user ? '/dashboard' : '/'} backLabel="Back" hideBackInApp />
       ) : (
         <PageHeader
           title={currentTopic?.name || 'Stories'}

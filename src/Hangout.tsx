@@ -190,7 +190,7 @@ const Hangout: React.FC = () => {
       `}</style>
 
       <div style={{ position: 'relative', zIndex: 1 }}>
-        <PageHeader title="Hangout" backTo="/dashboard" backLabel="Back to dashboard" />
+        <PageHeader title="Hangout" backTo="/dashboard" backLabel="Back to dashboard" hideBackInApp />
 
         <div
           className="iv-page-wide iv-tab-clearance"

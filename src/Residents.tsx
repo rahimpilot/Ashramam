@@ -598,6 +598,7 @@ const Residents: React.FC = () => {
         }}>
           <button
             onClick={goToDashboard}
+            className="iv-root-back"
             style={{
               background: 'linear-gradient(135deg, #6fb1e8, #4a8fd0)',
               border: 'none',

@@ -623,3 +623,16 @@ a {
 html.app-mode, html.app-mode body { overflow-x: clip; }
 html.app-mode body { -webkit-overflow-scrolling: touch; }
 html.app-mode img { max-width: 100%; }
+
+/* App-mode inspection pass (2026-12-23) */
+@media (max-width: 1023px) {
+  /* Sticky headers clear the status bar / notch */
+  html.app-mode .iv-page-header { padding-top: env(safe-area-inset-top); height: auto !important; min-height: 64px; }
+  /* Content never hides behind the floating dock */
+  html.app-mode .iv-tab-clearance { padding-bottom: calc(124px + env(safe-area-inset-bottom)) !important; }
+  /* No iOS-style zoom jump / tiny tap targets in forms */
+  html.app-mode input, html.app-mode textarea, html.app-mode select { font-size: 16px; }
+  /* Modals respect safe areas */
+  html.app-mode [role="dialog"] { padding-bottom: env(safe-area-inset-bottom); }
+}
+html.app-mode .iv-root-back { display: none !important; }
