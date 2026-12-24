@@ -54,7 +54,14 @@ function RequireAuth({ children }: { children: ReactNode }) {
     return () => unsubscribe();
   }, []);
 
-  if (checking) return null;
+  if (checking) return (
+    <div style={{ minHeight: '100dvh', background: '#dcd7e6', padding: 'calc(20px + env(safe-area-inset-top)) 18px 18px' }}>
+      <div className="iv-skeleton" style={{ height: 54, marginBottom: 16 }} />
+      <div className="iv-skeleton" style={{ height: 180, marginBottom: 14 }} />
+      <div className="iv-skeleton" style={{ height: 120, marginBottom: 14 }} />
+      <div className="iv-skeleton" style={{ height: 120 }} />
+    </div>
+  );
   // Remember where the user wanted to go so the login screen can send
   // them back after sign-in (used by shared private links).
   if (!user) return <Navigate to={`/?next=${encodeURIComponent(location.pathname + location.search)}`} replace />;
@@ -86,7 +93,7 @@ function AnimatedRoutes() {
   // Brand splash: once per tab session, visitors landing on a public link
   // see the logo loading screen first, then land on the page.
   const [showSplash, setShowSplash] = useState(
-    () => !sessionStorage.getItem('ashramam-splash-shown') && isSplashEntryPath(window.location.pathname)
+    () => !sessionStorage.getItem('ashramam-splash-shown') && (isSplashEntryPath(window.location.pathname) || window.matchMedia('(display-mode: standalone)').matches || document.referrer.startsWith('android-app://'))
   );
   const [splashFading, setSplashFading] = useState(false);
 
