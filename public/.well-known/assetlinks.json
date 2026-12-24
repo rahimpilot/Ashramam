@@ -1,8 +1,15 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.ashramamvibes.app",
-        "sha256_cert_fingerprints": ["83:5F:0F:67:3D:AA:75:F9:00:C2:D4:ED:77:68:55:3E:93:71:47:9D:CC:5E:98:11:39:52:C8:94:6B:7B:86:D8"]
-      }
-    }]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ashramamvibes.app",
+      "sha256_cert_fingerprints": [
+        "83:5F:0F:67:3D:AA:75:F9:00:C2:D4:ED:77:68:55:3E:93:71:47:9D:CC:5E:98:11:39:52:C8:94:6B:7B:86:D8",
+        "D8:71:2B:2C:8E:F6:AD:95:D3:B0:C0:E2:E5:CD:8C:49:D9:1F:3F:40:C9:58:87:E8:70:AF:94:A1:5E:D5:3D:3C"
+      ]
+    }
+  }
+]
