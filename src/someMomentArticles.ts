@@ -12,11 +12,29 @@ export interface MomentArticle {
    *  Optional: an article can go live before its photo arrives (Ray sends
    *  the picture later); the card shows a "Photo coming soon" tile. */
   image?: string;
+  /** Extra photos inside the story, each shown after the paragraph at
+   *  index `after` (0-based). Ray: one title picture, the rest in the body. */
+  bodyImages?: { src: string; after: number }[];
   /** Story paragraphs, in order. */
   paragraphs: string[];
 }
 
 export const MOMENT_ARTICLES: MomentArticle[] = [
+  {
+    slug: 'hyder-mohammed-man-of-love',
+    title: 'Hyder Mohammed (Man of Love)',
+    image: '/images/hyder-mohammed-man-of-love.jpg',
+    bodyImages: [
+      { src: '/images/hyder-mohammed-man-of-love-food.jpg', after: 1 },
+      { src: '/images/hyder-mohammed-man-of-love-table.jpg', after: 1 },
+      { src: '/images/hyder-mohammed-man-of-love-suitcase.jpg', after: 2 },
+    ],
+    paragraphs: [
+      'That was Hyder\u2019s last day in Bangalore after college. He had just got back from Goa, and that night we went out to the bar and chilled for a bit.',
+      'The next day, he surprised us with his traditional Mappila cooking \u2014 neychor, parippu curry, and chicken fry \u2014 all while high on Lab and weed.',
+      'Then we got to click a picture with him before dropping him off at Majestic Railway Station. That was 17 years ago.',
+    ],
+  },
   {
     slug: '350000-kilometres-of-love',
     title: '350,000 Kilometres of Love',

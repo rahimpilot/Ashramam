@@ -131,17 +131,34 @@ const SomeMomentArticle: React.FC = () => {
               />
             )}
             {article.paragraphs.map((p, i) => (
-              <p
-                key={i}
-                style={{
-                  fontSize: '16px',
-                  lineHeight: 1.7,
-                  color: '#333333',
-                  margin: i === article.paragraphs.length - 1 ? 0 : '0 0 16px 0'
-                }}
-              >
-                {p}
-              </p>
+              <React.Fragment key={i}>
+                <p
+                  style={{
+                    fontSize: '16px',
+                    lineHeight: 1.7,
+                    color: '#333333',
+                    margin: i === article.paragraphs.length - 1 ? 0 : '0 0 16px 0'
+                  }}
+                >
+                  {p}
+                </p>
+                {(article.bodyImages ?? [])
+                  .filter((img) => img.after === i)
+                  .map((img) => (
+                    <img
+                      key={img.src}
+                      className="moment-article-img"
+                      src={img.src}
+                      alt={article.title}
+                      loading="lazy"
+                      style={{
+                        borderRadius: '8px',
+                        marginTop: '16px',
+                        marginBottom: '16px'
+                      }}
+                    />
+                  ))}
+              </React.Fragment>
             ))}
             {/* Comments — residents comment right below the story. */}
             <StoryEngagement
