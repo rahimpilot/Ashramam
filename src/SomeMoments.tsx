@@ -241,7 +241,7 @@ const SomeMoments: React.FC = () => {
           margin: '0 0 6px 0',
           textAlign: 'center'
         }}>
-          Some Moments
+          Stories
         </h1>
 
         {MOMENT_ARTICLES.map((a) => (

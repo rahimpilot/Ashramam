@@ -84,7 +84,7 @@ const Stories: React.FC = () => {
   }, [navigate]);
 
   const topics: Topic[] = [
-    { id: 'some-moments', name: 'Some Moments', description: 'Short videos and photo stories from the crew', icon: '📹', color: '#1c1915' },
+    { id: 'some-moments', name: 'Stories', description: 'Photo stories and short videos from the crew', icon: '📹', color: '#1c1915' },
     { id: 'hydergoa', name: 'Hyder in Goa', description: 'Tales of Hyder\'s Goan escapades', icon: '', color: '#1c1915' }
   ];
 
