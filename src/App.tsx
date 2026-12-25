@@ -29,6 +29,7 @@ import CinemaReviews from './CinemaReviews';
 import SplashScreen from './SplashScreen';
 import SideNavigation from './SideNavigation';
 import PullToRefresh from './PullToRefresh';
+import NotificationPrompt from './NotificationPrompt';
 import Krabi from './Krabi';
 import Baku from './Baku';
 import Albania from './Albania';
@@ -116,7 +117,7 @@ function AnimatedRoutes() {
       {showSplash && <SplashScreen fading={splashFading} />}
       {sidebarVisible && <SideNavigation />}
       <div key={location.pathname} className={`iv-page-enter${sidebarVisible ? ' iv-shell-main' : ''}`}>
-      <PullToRefresh />
+      <PullToRefresh /><NotificationPrompt />
       <Routes location={location}>
         <Route path="/" element={<Login />} />
         {/* Public: article links (Abdu shares these outside the app) */}

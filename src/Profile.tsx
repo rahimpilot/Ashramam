@@ -171,7 +171,8 @@ const Profile: React.FC = () => {
         <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <label>
             Name
-            <input type="text" value={name} onChange={e => setName(e.target.value)} style={{ width: '100%', padding: 8, borderRadius: 6, border: '1px solid #bccfdd', marginTop: 4 }} />
+            <input type="text" value={name} disabled aria-label="Name (locked)" style={{ width: '100%', padding: 8, borderRadius: 6, border: '1px solid #e3e0ee', marginTop: 4, background: '#f1eef8', color: '#6b7f92' }} />
+            <span style={{ fontSize: 12, color: '#8b93b8' }}>🔒 Name is set by admin — message Ray to change it.</span>
           </label>
           <label>
             Location

@@ -96,3 +96,21 @@ self.addEventListener('message', (event) => {
     self.skipWaiting();
   }
 });
+
+// Push notifications (Phase 2)
+self.addEventListener('push', (event) => {
+  let data = { title: 'Ashramam', body: 'Something new in your circle', url: '/hangout' };
+  try { if (event.data) data = { ...data, ...event.data.json() }; } catch (e) {}
+  event.waitUntil(self.registration.showNotification(data.title, {
+    body: data.body, icon: '/logo192.png', badge: '/logo192.png',
+    data: { url: data.url }, vibrate: [80, 40, 80],
+  }));
+});
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || '/hangout';
+  event.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+    for (const c of list) { if ('focus' in c) { c.navigate(url); return c.focus(); } }
+    return clients.openWindow(url);
+  }));
+});

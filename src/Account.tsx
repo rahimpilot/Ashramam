@@ -35,7 +35,7 @@ export const ProfileCard: React.FC<{
 
   return (
     <div style={{ maxWidth: 480, margin: '0 auto', width: '100%' }}>
-      <div className="iv-card" style={{ padding: '28px 24px', textAlign: 'center' }}>
+      <div className="iv-card acct-hero" style={{ padding: '28px 24px', textAlign: 'center' }}>
         {showPhoto ? (
           <img
             src={photoUrl as string}
@@ -259,7 +259,7 @@ const DeleteAccountSection: React.FC<{ user: User }> = ({ user }) => {
   };
 
   return (
-    <div className="iv-card" style={{ padding: '20px 24px', marginTop: 16, maxWidth: 480, marginLeft: 'auto', marginRight: 'auto', width: '100%', boxSizing: 'border-box', border: '1px solid #eec9c9' }}>
+    <div className="iv-card acct-delete" style={{ padding: '20px 24px', marginTop: 16, maxWidth: 480, marginLeft: 'auto', marginRight: 'auto', width: '100%', boxSizing: 'border-box', border: '1px solid #eec9c9' }}>
       <h3 style={{ margin: '0 0 8px', fontSize: 18, fontWeight: 400, color: '#c0392b', fontFamily: "'Marcellus', Georgia, serif" }}>
         Delete my account
       </h3>
