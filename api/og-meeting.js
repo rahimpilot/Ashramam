@@ -1,6 +1,6 @@
 const SITE = 'https://www.ashramamvibes.com';
 const MEETINGS = {
-  'december-20th-2026': { title: 'Meeting Minutes — December 20th, 2026', desc: 'Marzook, Riyaz, Hyder, Priven (briefly!) and Ray. A newborn star, a free bird in Udupi, and a black beast. Members only — tap to open.' },
+  'december-20th-2026': { title: 'Meeting Minutes — December 20th, 2026', desc: 'Marzook, Riyaz, Hyder, Priven (briefly!) and Rahim. A newborn star, a free bird in Udupi, and a black beast. Members only — tap to open.' },
   'november-2nd-2025': { title: 'Meeting Minutes — November 2nd, 2025', desc: 'What was discussed, decided and laughed about. Members only — tap to open.' },
   'october-5th-2025': { title: 'Meeting Minutes — October 5th, 2025', desc: 'What was discussed, decided and laughed about. Members only — tap to open.' },
   'september-7th-2025': { title: 'Meeting Minutes — September 7th, 2025', desc: 'What was discussed, decided and laughed about. Members only — tap to open.' },
