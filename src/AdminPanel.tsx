@@ -138,10 +138,10 @@ const AdminPanel: React.FC = () => {
     }
   };
 
+  const [armedReject, setArmedReject] = React.useState<string | null>(null);
   const rejectUser = async (uid: string, email: string) => {
-    if (!window.confirm(`Reject and remove the signup request from ${email}? They will not be able to log in.`)) {
-      return;
-    }
+    if (armedReject !== uid) { setArmedReject(uid); return; }
+    setArmedReject(null);
     setError('');
     try {
       await deleteDoc(doc(db, 'pendingUsers', uid));
@@ -163,7 +163,7 @@ const AdminPanel: React.FC = () => {
                 <li key={user.uid} style={{ marginBottom: 16, padding: 12, border: '1px solid #eee', borderRadius: 8 }}>
                   <span style={{ fontWeight: 500 }}>{user.email}</span>
                   <button onClick={() => approveUser(user.uid)} style={{ marginLeft: 16, padding: '6px 16px', borderRadius: 6, background: '#5b9bd5', color: '#ffffff', border: 'none', cursor: 'pointer' }}>Approve</button>
-                  <button onClick={() => rejectUser(user.uid, user.email)} style={{ marginLeft: 8, padding: '6px 16px', borderRadius: 6, background: '#ffffff', color: '#c0392b', border: '1px solid #c0392b', cursor: 'pointer' }}>Reject</button>
+                  <button onClick={() => rejectUser(user.uid, user.email)} style={{ marginLeft: 8, padding: '6px 16px', borderRadius: 6, background: '#ffffff', color: '#c0392b', border: '1px solid #c0392b', cursor: 'pointer' }}>{armedReject === user.uid ? 'Tap again to reject' : 'Reject'}</button>
                 </li>
               ))}
             </ul>
