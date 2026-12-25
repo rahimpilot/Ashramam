@@ -16,6 +16,16 @@ interface Meeting {
 
 const MEETINGS: Meeting[] = [
   {
+    path: '/meeting-minutes/december-20th-2026',
+    month: 'DEC',
+    day: '20',
+    title: 'December 20th, 2026',
+    weekday: 'Sunday',
+    points: 6,
+    accent: '#8a3b5e',
+    accentBg: '#f7e3ec',
+  },
+  {
     path: '/meeting-minutes/november-2nd-2025',
     month: 'NOV',
     day: '2',

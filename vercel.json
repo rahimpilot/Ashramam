@@ -42,6 +42,28 @@
   "outputDirectory": "build",
   "rewrites": [
     {
+      "source": "/meeting-minutes/:meeting",
+      "has": [
+        {
+          "type": "header",
+          "key": "User-Agent",
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|Twitterbot|twitterbot|LinkedInBot|linkedinbot|TelegramBot|telegrambot|Discordbot|discordbot|Slackbot|slackbot|Pinterest|pinterest|Embedly|embedly).*"
+        }
+      ],
+      "destination": "/api/og-meeting?meeting=:meeting"
+    },
+    {
+      "source": "/meeting-minutes",
+      "has": [
+        {
+          "type": "header",
+          "key": "User-Agent",
+          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|Twitterbot|twitterbot|LinkedInBot|linkedinbot|TelegramBot|telegrambot|Discordbot|discordbot|Slackbot|slackbot|Pinterest|pinterest|Embedly|embedly).*"
+        }
+      ],
+      "destination": "/api/og-meeting"
+    },
+    {
       "source": "/articles",
       "has": [
         {

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import BottomNavigation from './BottomNavigation';
 import PageHeader from './PageHeader';
 
@@ -27,6 +27,8 @@ const MeetingLayout: React.FC<MeetingLayoutProps> = ({
   points,
   footer,
 }) => {
+  const [copied, setCopied] = useState(false);
+  const copyLink = async () => { try { await navigator.clipboard.writeText(window.location.origin + window.location.pathname + '?v=1'); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch {} };
   return (
     <div style={{
       minHeight: '100vh',
@@ -172,6 +174,7 @@ const MeetingLayout: React.FC<MeetingLayoutProps> = ({
           ))}
         </div>
 
+        <button onClick={copyLink} style={{ marginTop: 20, padding: '10px 20px', borderRadius: 999, border: 'none', background: accent, color: '#fff', fontWeight: 700, fontSize: 14, cursor: 'pointer' }}>{copied ? '✓ Link copied' : '🔗 Copy WhatsApp link'}</button>
         {/* Footer note */}
         <p style={{
           fontSize: '14px',

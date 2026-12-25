@@ -39,6 +39,7 @@ import Kodaikanal from './Kodaikanal';
 import September7th2025Meeting from './September7th2025Meeting';
 import October5th2025Meeting from './October5th2025Meeting';
 import November2nd2025Meeting from './November2nd2025Meeting';
+import December20th2026Meeting from './December20th2026Meeting';
 import { PrivacyPolicy, DeleteAccount, ChildSafety, TermsOfUse } from './LegalPages';
 
 /** Sends logged-out visitors to the login page. Everything except the
@@ -148,6 +149,7 @@ function AnimatedRoutes() {
         <Route path="/meeting-minutes" element={<RequireAuth><MeetingMinutes /></RequireAuth>} />
         <Route path="/meeting-minutes/september-7th-2025" element={<RequireAuth><September7th2025Meeting /></RequireAuth>} />
         <Route path="/meeting-minutes/october-5th-2025" element={<RequireAuth><October5th2025Meeting /></RequireAuth>} />
+        <Route path="/meeting-minutes/december-20th-2026" element={<RequireAuth><December20th2026Meeting /></RequireAuth>} />
         <Route path="/meeting-minutes/november-2nd-2025" element={<RequireAuth><November2nd2025Meeting /></RequireAuth>} />
         <Route path="/royal-bank" element={<RequireAuth><RoyalBank /></RequireAuth>} />
         <Route path="/styledbymafi" element={<StyledByMafi />} />
