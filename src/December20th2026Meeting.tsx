@@ -7,7 +7,7 @@ const December20th2026Meeting: React.FC = () => (
     weekday="Sunday"
     accent="#8a3b5e"
     accentBg="#f7e3ec"
-    participants={['Marzook', 'Riyaz', 'Hyder', 'Priven (briefly!)', 'Ray']}
+    participants={['Marzook', 'Riyaz', 'Hyder', 'Priven (briefly!)', 'Rahim']}
     points={[
       {
         title: 'The Two-Minute Guest — Priven',
