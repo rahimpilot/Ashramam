@@ -150,6 +150,11 @@ service cloud.firestore {
 
     // Default-deny: any collection not listed above is inaccessible, so a
     // signed-in stranger can no longer write arbitrary documents anywhere.
+    // Push notification subscriptions (Phase 2): own doc only
+    match /pushSubscriptions/{email} {
+      allow read, write: if isSignedIn() && request.auth.token.email == email;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
