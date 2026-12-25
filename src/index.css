@@ -647,10 +647,14 @@ html.app-mode .iv-root-back { display: none !important; }
 @media (max-width: 1023px) {
   html.app-mode .acct-hero { border-radius: 28px !important; padding-top: 0 !important; overflow: hidden; box-shadow: 0 18px 44px rgba(35,42,104,0.16); }
   html.app-mode .acct-hero::before { content: ''; display: block; height: 96px; margin: 0 -24px 0; background: linear-gradient(135deg,#4c5f85,#232a68 55%,#8a3b5e); }
-  html.app-mode .acct-hero img, html.app-mode .acct-hero > div:first-of-type { margin-top: -44px !important; border: 4px solid #fff; box-shadow: 0 10px 26px rgba(35,42,104,0.28); position: relative; }
+  html.app-mode .acct-hero > img { margin-top: -44px !important; border: 4px solid #fff; box-shadow: 0 10px 26px rgba(35,42,104,0.28); position: relative; }
   html.app-mode .acct-delete { background: transparent !important; border: none !important; box-shadow: none !important; text-align: center; padding: 8px !important; }
   html.app-mode .acct-delete h3, html.app-mode .acct-delete p { display: none; }
   html.app-mode .acct-delete button { font-size: 12px !important; padding: 6px 12px !important; border: none !important; background: transparent !important; color: #b08a8a !important; text-decoration: underline; }
   html.app-mode .iv-card { border-radius: 22px; box-shadow: 0 10px 30px rgba(35,42,104,0.10); }
   html.app-mode .iv-page-header { backdrop-filter: blur(14px); background: rgba(255,255,255,0.82) !important; }
+}
+
+@media (max-width: 1023px) {
+  html.app-mode .acct-hero p { position: static !important; margin: 6px 0 !important; line-height: 1.5 !important; }
 }
